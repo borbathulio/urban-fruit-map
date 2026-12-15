@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Urban Fruit Map</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥭</text></svg>" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>🥭 Urban Fruit Map</h1>
+      <ds-switch id="only-season">In season only</ds-switch>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <ds-alert variant="info" heading="How to contribute">Click the map where a fruit tree grows in a public space to add it.</ds-alert>
+        <ds-card>
+          <span slot="header">Mapped trees <ds-badge id="count" variant="accent">0</ds-badge></span>
+          <ul id="list" class="tree-list"></ul>
+          <p id="empty" class="muted">No trees yet. Be the first to map one!</p>
+        </ds-card>
+      </aside>
+      <div id="map" role="application" aria-label="Map of fruit trees"></div>
+    </main>
+
+    <ds-dialog id="add-dialog" heading="New fruit tree">
+      <form id="add-form" class="form">
+        <label class="field">
+          <span>Species</span>
+          <select name="fruit" required></select>
+        </label>
+        <div class="row">
+          <label class="field">
+            <span>Harvest from</span>
+            <select name="start" required></select>
+          </label>
+          <label class="field">
+            <span>to</span>
+            <select name="end" required></select>
+          </label>
+        </div>
+        <ds-text-field name="note" label="Note" hint="E.g. on the square's sidewalk, low branches."></ds-text-field>
+        <ds-alert id="form-error" variant="danger" hidden></ds-alert>
+      </form>
+      <ds-button slot="footer" variant="secondary" id="cancel">Cancel</ds-button>
+      <ds-button slot="footer" id="save">Save tree</ds-button>
+    </ds-dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

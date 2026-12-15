@@ -1,0 +1,20 @@
+{
+  "name": "urban-fruit-map",
+  "version": "0.1.0",
+  "description": "Collaborative map of fruit trees in public spaces.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@borbathulio/design-system": "github:borbathulio/design-system",
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "vite": "^6.4.0"
+  }
+}
